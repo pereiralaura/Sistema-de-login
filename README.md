@@ -45,11 +45,7 @@ O conteúdo ensina desde o básico de PHP, configuração do ambiente com Docker
    ```bash
    git clone https://github.com/seuusuario/nome-do-repositorio.git
    
-2. **Suba os containers Docker:**
-  docker-compose up -d
-3. **Acesse o projeto:**
-   👉 http://localhost
-4. **Configure o banco de dados:**
+2. **Configure o banco de dados:**
    Edite o arquivo db_connect.php com suas credenciais do MySQL.
    Crie o banco e as tabelas conforme o curso.
 
