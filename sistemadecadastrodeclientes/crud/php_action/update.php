@@ -2,21 +2,31 @@
 //Inicia a sessão
 session_start();
 
-
 //Requisição do arquivo que faz conexão com o banco de dados
 require_once 'db_connect.php';
+
+//Função para limpar os dados
+function clear($input)
+{
+    global $connect;
+    // Para se proteger contra ataques de SQL Injection
+    $var = mysqli_escape_string($connect, $input);
+    // Para se proteger de ataques XSS (Cross Site Scripting)
+    $var = htmlspecialchars($var);
+    return $var;
+}
 
 //Se existe na variável o botão editar então vai executar:
 if (isset($_POST['btn-editar'])) {
 
     //Pega os dados do formulário e atribui para as variáveis.
-    //Protege antes contra ataques de SQL e passa a conexão que está sendo usada como parametro para entender como fazer o escape correto)
-    $nome = mysqli_escape_string($connect, $_POST['nome']);
-    $sobrenome = mysqli_escape_string($connect, $_POST['sobrenome']);
-    $email = mysqli_escape_string($connect, $_POST['email']);
-    $idade = mysqli_escape_string($connect, $_POST['idade']);
+    //Usa a função 'clear' para proteger de ataques
+    $nome = clear($_POST['nome']);
+    $sobrenome = clear($_POST['sobrenome']);
+    $email = clear($_POST['email']);
+    $idade = clear($_POST['idade']);
 
-    $id = mysqli_escape_string($connect, $_POST['id']);
+    $id = clear($_POST['id']);
 
     //Atualiza os dados e atribui a variável '$sql'
     $sql = "UPDATE clientes SET nome = '$nome', sobrenome = '$sobrenome', email = '$email', idade = '$idade' WHERE id = '$id'";

@@ -2,7 +2,6 @@
 //Inicia a sessão
 session_start();
 
-
 //Requisição do arquivo que faz conexão com o banco de dados
 require_once 'db_connect.php';
 
