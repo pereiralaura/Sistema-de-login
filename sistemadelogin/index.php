@@ -5,7 +5,7 @@ require_once 'db_connect.php';
 //Sessão
 session_start();
 
-//Se existir o índice 'btn-entrar' no método 'POST', pega as informações que o usuário digitou e valida
+//Se existir o índice 'btn-entrar' na varíavel 'POST', pega as informações que o usuário digitou e valida
 if (isset($_POST['btn-entrar'])) {
     $erros = array();
     $login = mysqli_escape_string($connect, $_POST['login']);
